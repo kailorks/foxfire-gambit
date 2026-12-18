@@ -3,9 +3,9 @@
 //   Flock  two or more of one shape side by side:       +1 to each
 //   Twins  two of one number side by side:              +3 to each
 export const COMBOS = [
-  { id: 'climb', name: 'Climb', how: '3+ rising in a row', lift: 2 },
-  { id: 'flock', name: 'Flock', how: 'same shape together', lift: 1 },
-  { id: 'twins', name: 'Twins', how: 'same number together', lift: 3 },
+  { id: 'climb', name: 'Climb', how: '3+ rising', lift: 2 },
+  { id: 'flock', name: 'Flock', how: 'same shape', lift: 1 },
+  { id: 'twins', name: 'Twins', how: 'same number', lift: 3 },
 ];
 
 export const COMBO_BY_ID = Object.fromEntries(COMBOS.map((combo) => [combo.id, combo]));

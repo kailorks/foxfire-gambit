@@ -37,7 +37,7 @@ function festival(climb) {
       if (duel.over === 'foe') return showDefeat(over, { duel, result, roof: climb.roof + 1, choose: (what) => (what === 'again' ? festival(newFestival(newSeed())) : title()) });
       const offers = winRoof(climb, duel);
       rememberRoof(climb.roof + 1);
-      showVictory(over, { duel, offers, crowned: !offers.length, choose: (what) => {
+      showVictory(over, { duel, result, offers, crowned: !offers.length, choose: (what) => {
         if (what === 'back') return title();
         if (what === 'again') return festival(newFestival(newSeed()));
         takeTrinketAndRest(climb, what);
@@ -52,7 +52,7 @@ function single(rival, seed, heading, again) {
     duel: startDuel({ seed, rival }), heading,
     onOver(duel, { over, result }) {
       const choose = (what) => (what === 'again' ? again() : title());
-      if (duel.over === 'you') showVictory(over, { duel, choose });
+      if (duel.over === 'you') showVictory(over, { duel, result, choose });
       else showDefeat(over, { duel, result, choose });
     },
   });

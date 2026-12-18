@@ -6,7 +6,7 @@
 
 A kite-fighting card duel between rooftop cats. Your rival ties its line of kites first, face up. Tie yours underneath, slot against slot, and cut it loose. (The repository keeps the name of the game's first version.)
 
-![Three kites make a Climb, but flying now would lose the duel; the hint shows two more](screenshots/1-climb-or-fall-on-the-palace-dome.jpg)
+![A Tug breaks the Queen's Climb while your own Climb of four waits for its last kite](screenshots/1-tug-the-queens-climb-apart.jpg)
 
 ## How it plays
 
@@ -14,10 +14,11 @@ A kite-fighting card duel between rooftop cats. Your rival ties its line of kite
 - **String.** A kite's number is both its pull and its cost. You get 18 string a round and can save up to 6, so you choose which slots to win and which to give away.
 - **Neighbours matter.** Three or more rising numbers make a Climb (+2 each), one shape together a Flock (+1 each), one number together Twins (+3 each). An updraft adds 2 to both kites in its slot.
 - **Four shapes**, told apart by colour and outline: Razor cuts for 2 more, Box loses 3 less when beaten, Swallow mends 2 when it cuts, Sun lifts the kites beside it.
-- **Rivals you can read.** The forecast names the rival's plan, its strongest slot and its weakest; every slot shows its result while you tie. Some cats hide kites in the cloud.
+- **Rivals you can read, and that read you.** The table says what the rival intends, which slot it guards because you cut it there last round, and where it is weak; every slot shows its result while you tie. Some cats hide kites in the cloud.
+- **Three paws, once a duel each**: Tug swaps two neighbouring rival kites and can break their combo, Gust steals the updraft, Knot adds 3 to one of your slots.
 - **The Wind Festival**: eight cats, each with a trick that bends a rule. Your life carries over, and each win offers three of twenty-four trinkets. Also Quick Flight, a seeded Daily Wind, and an album of all 36 kites.
 
-Click or drag kites, or use the keys: 1 to 8 tie, Q W E R T pick a slot, Z undoes, H hints, Enter flies, M mutes.
+Click or drag kites, or use the keys: 1 to 8 tie, Q W E R T pick a slot, A S D use a paw, Z undoes, H hints, Enter flies, M mutes.
 
 ## Run it
 
@@ -26,7 +27,7 @@ node serve.ts          # then open http://localhost:8080 in desktop Chrome
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts   # the hand-in
 ```
 
-No build step and no network. `game/src` is plain ES modules: `rules/` (combos, pulls, the clash), `duel/`, `rivals/`, `festival/`, `kites/`, `ui/`, `fx/`, `art/`, `audio/` and `screens/`, one job to a file. The screenshots are renders of the game itself: `?photo=table`, `title`, `win` and `loss` play a seeded duel by the game's own rules up to the moment shown (`shots.json`).
+No build step and no network. `game/src` is plain ES modules: `rules/` (combos, pulls, the clash), `duel/`, `paws/`, `rivals/`, `festival/`, `kites/`, `ui/`, `fx/`, `art/`, `audio/` and `screens/`, one job to a file. The screenshots are renders of the game itself: `?photo=table`, `title`, `win` and `loss` play a seeded duel by the game's own rules up to the moment shown (`shots.json`).
 
 All art is drawn by the code in SVG and CSS, and every sound is made with Web Audio. The fonts Caprasimo and Rubik (SIL OFL) are in `game/fonts`. MIT licence.
 

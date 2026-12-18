@@ -3,9 +3,9 @@
 import { rooftopSky } from '../art/rooftop-sky.js';
 import { BUTTON, catOnRoof, catPortrait } from '../art/cat-portraits.js';
 import { SHAPES } from '../kites/four-shapes-of-kite.js';
-import { RIVALS } from '../rivals/eight-rooftop-cats.js';
+import { RIVALS, shortName } from '../rivals/eight-rooftop-cats.js';
 import { TRINKETS } from '../festival/twenty-four-trinkets.js';
-import { COMBOS } from '../rules/line-combos.js';
+import { PAWS } from '../paws/three-paws-once-a-duel.js';
 import { stillCard } from '../ui/kite-card.js';
 import { wakeSound } from '../audio/rooftop-sounds.js';
 
@@ -19,8 +19,8 @@ export function openTitle(stage, { reached, choose }) {
     <div class="fan">${FAN.map(([shape, value], i) => `<div style="--i:${i}">${stillCard({ shape, value })}</div>`).join('')}</div>
     <p class="hook">Your rival ties its line first. <b>Beat it kite by kite and cut it loose!</b></p>
     <nav><button class="fly" data-go="festival">Wind Festival <kbd>1</kbd></button><button data-go="quick">Quick Flight <kbd>2</kbd></button><button data-go="daily">Daily Wind <kbd>3</kbd></button><button data-go="album">Kite Album <kbd>4</kbd></button><button data-go="rules">How to Fly <kbd>5</kbd></button></nav>
-    <div class="rivals">${RIVALS.map((r, i) => `<div class="${i < reached ? 'met' : ''}">${catPortrait(r.look, 70, 'smug')}<span>${r.name.replace(/^(Auntie|Old|Madame|Professor|Queen) /, '')}</span></div>`).join('')}</div>
-    <p class="counts">${SHAPES.length * 9} named kites \u00b7 ${RIVALS.length} rival cats \u00b7 ${TRINKETS.length} trinkets \u00b7 ${COMBOS.length} line combos</p></div>`;
+    <div class="rivals">${RIVALS.map((r, i) => `<div class="${i < reached ? 'met' : ''}">${catPortrait(r.look, 70, 'smug')}<span>${shortName(r)}</span></div>`).join('')}</div>
+    <p class="counts">${SHAPES.length * 9} named kites \u00b7 ${RIVALS.length} rival cats \u00b7 ${TRINKETS.length} trinkets \u00b7 ${PAWS.length} paw tricks</p></div>`;
   return menu(stage.firstElementChild, choose, ['festival', 'quick', 'daily', 'album', 'rules']);
 }
 
