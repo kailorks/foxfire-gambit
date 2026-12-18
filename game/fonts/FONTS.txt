@@ -1,0 +1,4 @@
+caprasimo.woff2  Caprasimo by Jaikishan Patel and Fontwerk, from the @fontsource/caprasimo package.
+rubik.woff2      Rubik (variable) by Hubert and Fischer, Meir Sadan, Cyreal, from the @fontsource-variable/rubik package.
+
+Both are licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).

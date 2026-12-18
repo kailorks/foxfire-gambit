@@ -1,0 +1,6 @@
+[
+  { "name": "1-snuff-the-herons-omen.jpg", "query": "?shot=cover" },
+  { "name": "2-title-foxfire-gambit.jpg", "query": "?shot=title" },
+  { "name": "3-victory-pick-a-charm.jpg", "query": "?shot=win" },
+  { "name": "4-defeat-lantern-out.jpg", "query": "?shot=lose" }
+]
