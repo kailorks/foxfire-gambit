@@ -92,6 +92,18 @@
 .clash.idle { font: 22px 'Caprasimo'; color: rgba(255, 240, 210, .55); }
 .clash.idle small { display: block; font: 15px 'Rubik'; }
 
+.piles { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.pile { position: absolute; width: 70px; height: 99px; }
+.pile .pile-layer { position: absolute; left: calc(var(--k) * 2px); top: calc(var(--k) * -3px); }
+.pile .card.still.small .corner.tl b { font-size: 22px; }
+.pile .card.still.small .pip .glyph { width: 38px; height: 38px; }
+.pile .card.still.small .gift, .pile .card.still.small .corner.br { display: none; }
+.pile .card.still.small .corner .glyph { width: 15px; height: 15px; }
+.pile-empty { width: 70px; height: 99px; border-radius: 9px; border: 2px dashed rgba(255, 230, 170, .3); }
+.pile-count { position: absolute; left: 50%; top: 104px; transform: translateX(-50%); white-space: nowrap; font: 600 12px 'Rubik'; color: #cfe5d8; }
+.pile-count b { font: 16px 'Caprasimo'; font-weight: 400; color: #fff3d0; }
+.pile.foe-deck { left: 272px; top: 168px; } .pile.foe-spent { left: 878px; top: 168px; }
+.pile.you-deck { left: 272px; top: 404px; } .pile.you-spent { left: 878px; top: 404px; }
 .float { position: absolute; transform: translate(-50%, -50%); font: 40px 'Caprasimo'; pointer-events: none; animation: rise 1.5s ease-out forwards; text-shadow: 0 3px 0 rgba(0, 0, 0, .5); white-space: nowrap; }
 .float.hit { color: #ff5a40; font-size: 54px; }
 .float.heal { color: #8fd8ff; }

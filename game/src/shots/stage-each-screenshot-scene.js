@@ -17,6 +17,11 @@ function stagedDuel({ rival, seed, charms = [], youLife, foeLife, round, you, fo
   duel.you.hand = cards('you', you);
   duel.foe.hand = cards('foe', [...foe, ...omen]);
   duel.omen = weighStrike(cards('foe', omen), duel.foe.mods);
+  for (const side of [duel.you, duel.foe]) {
+    const held = new Set(side.hand.map((c) => c.id));
+    side.deck = side.deck.filter((c) => !held.has(c.id));
+    side.discard = side.deck.splice(0, Math.min(side.deck.length - 6, (round - 1) * 4));
+  }
   duel.history = history;
   duel.you.ward = charms.includes('silver-hood') ? 2 : 0;
   return duel;

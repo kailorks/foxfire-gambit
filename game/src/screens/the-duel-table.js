@@ -16,6 +16,7 @@ import { previewHtml } from '../ui/the-strike-preview-adds-it-all-up.js';
 import { omenBannerHtml } from '../ui/the-omen-banner-reads-the-rival.js';
 import { floatNumber, stamp } from '../ui/numbers-rise-off-every-hit.js';
 import { clashHtml } from '../ui/the-clash-line-says-who-outranks-whom.js';
+import { pilesHtml } from '../ui/deck-and-spent-piles-on-the-felt.js';
 
 const PLATE_SPOT = { foe: { x: 120, y: 92 }, you: { x: 120, y: 664 } };
 
@@ -29,6 +30,7 @@ export function mountDuelTable(stage, { duel, heading = '', onEnd }) {
     <div class="plate you" data-ref="youPlate"></div>
     <div class="omen-banner" data-ref="banner"></div>
     <div class="clash" data-ref="clash"></div>
+    <div class="piles" data-ref="piles"></div>
     <aside class="side">
       <div class="heading" data-ref="heading"></div>
       <div class="ladder-box" data-ref="ladder"></div>
@@ -67,6 +69,7 @@ export function mountDuelTable(stage, { duel, heading = '', onEnd }) {
     yourHandPlaces(hand(), chosen, places);
     table.arrange(places, { stagger });
     renderPlates();
+    ref.piles.innerHTML = pilesHtml(duel);
     const tally = chosen.size ? weighYourStrike(duel, chosenCards()) : null;
     ref.ladder.innerHTML = ladderHtml(duel.omen?.pattern, tally?.pattern);
     ref.preview.innerHTML = previewHtml(tally, duel.omen, { tiesSnuff: flag(duel.you.mods, 'tiesSnuff') === true, foeWard: duel.foe.ward + (duel.omen?.ward || 0) });
@@ -128,6 +131,8 @@ export function mountDuelTable(stage, { duel, heading = '', onEnd }) {
     const reveal = events.find((e) => e.kind === 'reveal');
     ref.clash.innerHTML = '';
     ref.clash.className = 'clash';
+    shown.you.ward += reveal.yours.ward;
+    shown.foe.ward += reveal.omen.ward;
     const places = new Map();
     rivalHandPlaces(foeRest, new Set(omen.cards.map((c) => c.id)), places);
     omenPlaces(omen.cards, places, {});
