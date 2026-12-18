@@ -11,16 +11,19 @@ export function weighLine(line, { updraft = -1, knot = -1, tailwind = false, tri
   const pulls = line.map((kite, i) => {
     if (!kite) return null;
     const why = [];
-    const add = (n, reason) => { if (n) why.push({ n, reason }); };
+    const add = (n, reason, combo = false) => { if (n) why.push({ n, reason, combo }); };
     if (i === updraft) add(tailwind ? UPDRAFT * 2 : UPDRAFT, 'Updraft');
     if (i === knot) add(KNOT, 'Knot');
-    for (const j of [i - 1, i + 1]) if (line[j]?.shape === 'sun') add(1, 'Sun');
+    for (const j of [i - 1, i + 1]) {
+      if (line[j]?.shape === 'sun') add(1, 'Sun');
+      add(line[j]?.whirl, 'Whirligig');
+    }
     const mine = combos.filter((combo) => combo.slots.includes(i));
-    for (const combo of mine) add(COMBO_BY_ID[combo.id].lift, COMBO_BY_ID[combo.id].name);
+    for (const combo of mine) add(COMBO_BY_ID[combo.id].lift, COMBO_BY_ID[combo.id].name, true);
     for (const trick of tricks) {
       if (trick.pull) add(trick.pull({ kite, i, line }), trick.name);
       if (trick.updraft && i === updraft) add(trick.updraft, trick.name);
-      if (trick.combo && mine.some((combo) => combo.id === trick.combo)) add(trick.lift, trick.name);
+      if (trick.combo && mine.some((combo) => combo.id === trick.combo)) add(trick.lift, trick.name, true);
     }
     return { kite, why, power: Math.max(0, kite.value + why.reduce((sum, w) => sum + w.n, 0)) };
   });

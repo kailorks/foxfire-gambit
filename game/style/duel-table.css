@@ -31,9 +31,9 @@
 .log ol { margin: 3px 0 0; padding: 0; list-style: none; font-size: 15.5px; line-height: 1.4; }
 .log em { float: right; font-style: normal; font-weight: 800; }
 .piles { position: absolute; left: 12px; width: 246px; top: 366px; height: 92px; z-index: 5; display: flex; justify-content: center; gap: 14px; align-items: center; }
-.piles .card { zoom: .46; filter: none; }
+.piles .card { zoom: .42; filter: none; }
 .piles .back { box-shadow: 5px 5px 0 #143f70, 10px 10px 0 #0d2c50; overflow: visible; }
-.piles div > span { display: block; font: 700 15px/1.1 'Rubik'; } .piles > div { display: flex; gap: 8px; align-items: center; }
+.piles div > span { display: block; background: var(--paper); border: 3px solid var(--ink); border-radius: 10px; padding: 3px 7px 5px; margin-left: -3px; text-align: center; font: 700 15px/1.1 'Rubik'; } .piles > div { display: flex; gap: 2px; align-items: center; }
 .piles span b { display: block; font: 400 26px/1 'Caprasimo'; }
 .spool { display: flex; gap: 10px; align-items: center; margin-top: 5px; border-top: 3px dashed #d9cfb2; padding-top: 5px; }
 .spool small { display: block; font: 800 14px/1 'Rubik'; }
@@ -51,6 +51,7 @@
 .roof span { font-weight: 700; font-size: 17px; }
 .intent p { white-space: nowrap; font-size: 17px; line-height: 1.22; margin-top: 2px; }
 .intent .plan { font: 400 25px/1.05 'Caprasimo'; color: #8f1510; }
+.intent .prized { font-size: 16.5px; font-weight: 800; background: var(--gold); border-radius: 8px; padding: 1px 7px; margin: 3px -6px 2px; }
 .bad { color: var(--red); } .good { color: var(--good); }
 .outcome { background: #fff; border-width: 4px; }
 .outcome small { font: 500 14px 'Rubik'; }
@@ -75,12 +76,14 @@
 .buttons button { padding: 8px 4px; }
 .buttons .fly { grid-column: span 2; padding: 9px 4px; }
 
+.buttons .ready { box-shadow: 0 0 0 4px #fff, 0 0 26px 10px #ffd02e; }
+
 .rival-hand { position: absolute; left: 630px; top: -52px; translate: -50%; z-index: 5; display: flex; align-items: flex-end; }
 .rival-hand .card { width: 76px; height: 106px; margin: 0 -5px; rotate: calc(var(--k) * -5deg); translate: 0 calc(var(--k) * var(--k) * -3px); }
 .rival-hand .back { border-width: 4px; border-radius: 9px; }
 .rival-hand p { position: absolute; left: calc(100% + 14px); bottom: 6px; white-space: nowrap; font: 700 16px/22px 'Rubik'; background: var(--ink); color: #fff; border-radius: 9px; padding: 1px 10px; }
 .ribbon { position: absolute; height: 25px; border: 3px solid var(--ink); border-radius: 13px; background: var(--gold); font: 800 16px/19px 'Rubik'; text-align: center; white-space: nowrap; display: flex; justify-content: center; align-items: center; }
-.ribbon.theirs { height: 24px; line-height: 18px; font-size: 15px; }
+.ribbon.theirs { height: 21px; line-height: 15px; font-size: 14.5px; border-width: 2.5px; }
 .aim { position: absolute; translate: -50% -50%; width: 68px; height: 68px; border-radius: 50%; padding: 0; display: grid; place-items: center; background: var(--gold); pointer-events: auto; animation: beckon .7s infinite alternate; }
 .aim kbd { position: absolute; bottom: -12px; background: var(--ink); color: #fff; opacity: 1; }
 @keyframes beckon { to { scale: 1.12; } }

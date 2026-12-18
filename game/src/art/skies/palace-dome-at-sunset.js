@@ -1,0 +1,7 @@
+// Palace Dome: the last roof. A crimson sunset behind gold domes and lit windows.
+const dome = (x, base, r, h) => `<g transform="translate(${x} ${base})" stroke="#5a1f4a" stroke-width="4" stroke-linejoin="round"><path d="M${-r * 0.8} ${h}V0H${r * 0.8}V${h}Z" fill="#c9577a"/><path d="M${-r} 0Q${-r * 1.15} ${-r * 0.9} 0 ${-r * 1.65}Q${r * 1.15} ${-r * 0.9} ${r} 0Z" fill="#ffc24a"/><path d="M${-r * 0.35} 0Q${-r * 0.5} ${-r * 0.9} 0 ${-r * 1.65}" fill="none" opacity=".35"/><path d="M0 ${-r * 1.65}V${-r * 2.1}M0 ${-r * 2.1}l${r * 0.42} 9l${-r * 0.42} 9z" fill="#ff6b4a"/></g>`;
+const arch = (x, y) => `<path d="M${x} ${y + 46}V${y + 14}Q${x + 13} ${y - 8} ${x + 26} ${y + 14}V${y + 46}Z" fill="#ffe48a" stroke="#8a2f5a" stroke-width="3"/>`;
+export const palace = {
+  id: 'palace', sky: ['#2a2a6c', '#8c3a86', '#f0605c', '#ffc067'], cloud: '#ff9f8f', far: '#8a3f7c', mid: ['#8f3f6e', '#a84d70', '#74336a', '#bd5d6c'], roof: ['#5c2558', '#4a1d4c', '#71305f'], near: '#8e2f3f', edge: '#3f0f28', lit: 0.95,
+  landmark: () => `<circle cx="630" cy="455" r="150" fill="#ffe9a0" opacity=".55"/><circle cx="630" cy="455" r="112" fill="#fff4c8" opacity=".8"/>${dome(350, 520, 34, 130)}${dome(910, 520, 34, 130)}${dome(455, 500, 50, 150)}${dome(805, 500, 50, 150)}<path d="M400 680V560H860V680Z" fill="#b5486e" stroke="#5a1f4a" stroke-width="4"/>${dome(630, 480, 96, 200)}${[420, 468, 516, 704, 752, 800].map((x) => arch(x, 590)).join('')}${[572, 617, 662].map((x) => arch(x, 510)).join('')}`,
+};

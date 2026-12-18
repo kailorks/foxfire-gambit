@@ -4,14 +4,16 @@
 .turn { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .42s; }
 .down .turn { transform: rotateY(180deg); }
 .side { position: absolute; inset: 0; border-radius: 13px; overflow: hidden; backface-visibility: hidden; }
-.face { background: linear-gradient(#fff 0 68%, var(--pale) 68%); border: 6px solid var(--c); box-shadow: inset 0 0 0 2px var(--deep); }
-.num { position: absolute; left: 5px; top: -3px; text-align: center; color: var(--deep); z-index: 2; }
-.num b { display: block; font: 400 52px/1 'Caprasimo', serif; }
+.face { background: var(--pale); border: 6px solid var(--c); box-shadow: inset 0 0 0 2px var(--deep); }
+.art { position: absolute; left: 0; top: 0; width: 124px; height: 124px; }
+.num { position: absolute; left: 5px; top: -2px; text-align: center; color: var(--deep); z-index: 2; }
+.num b { display: block; font: 400 54px/1 'Caprasimo', serif; -webkit-text-stroke: 8px #fff; paint-order: stroke fill; }
 .num .mark { margin-top: -3px; }
-.reel { position: absolute; right: 6px; top: 6px; font: 800 15px/1 'Rubik'; color: #7a4a22; display: flex; gap: 2px; align-items: center; }
-.pic { position: absolute; right: 3px; top: 25px; }
-.kname { position: absolute; left: 2px; right: 2px; top: 121px; height: 30px; display: grid; place-items: center; text-align: center; font: 700 13.5px/1.05 'Rubik'; color: var(--ink); }
+.reel { position: absolute; right: 6px; top: 6px; font: 800 15px/1 'Rubik'; color: #7a4a22; background: #fffdf4; border-radius: 9px; padding: 1px 5px 1px 3px; display: flex; gap: 2px; align-items: center; }
+.kname { position: absolute; left: 2px; right: 2px; top: 123px; height: 28px; display: grid; place-items: center; text-align: center; font: 700 13.5px/1.05 'Rubik'; color: var(--ink); }
 .gift { position: absolute; left: 6px; right: 6px; bottom: 5px; text-align: center; font: 800 14px/21px 'Rubik'; color: #fff; background: var(--deep); border-radius: 6px; letter-spacing: .4px; }
+.face.prize { border-color: #f5b914; background: linear-gradient(#fff3bf, #ffd65c); box-shadow: inset 0 0 0 2px #8a5200; }
+.face.prize .gift { background: #5a1a6e; color: #ffe27a; }
 .back { transform: rotateY(180deg); background: #1c5c9e; border: 5px solid var(--ink); }
 .back svg { width: 100%; height: 100%; }
 .fog { display: grid; place-content: center; justify-items: center; background: radial-gradient(circle at 30% 30%, #fff 0 22%, transparent 23%), radial-gradient(circle at 72% 24%, #fff 0 20%, transparent 21%), radial-gradient(circle at 50% 80%, #fff 0 30%, transparent 31%), #dbe9f3; border: 5px dashed #7d97b3; opacity: 0; transition: opacity .35s; pointer-events: none; }
@@ -21,7 +23,7 @@
 .clouded .face { visibility: hidden; }
 .card.still { position: relative; cursor: default; transition: none; }
 .card:not(.still):hover .face { box-shadow: inset 0 0 0 2px var(--deep), 0 0 0 4px var(--gold); }
-.card.dear { filter: saturate(.55) brightness(.88) drop-shadow(0 4px 4px rgba(20, 30, 60, .3)); }
+.card.dear { filter: saturate(.8) brightness(.9) drop-shadow(0 4px 4px rgba(20, 30, 60, .3)); }
 .card.hinted .face { box-shadow: inset 0 0 0 2px var(--deep), 0 0 0 6px var(--gold); }
 .card.half { pointer-events: none; }
 .hint-tag { position: absolute; left: 4px; top: 94px; font: 800 17px/25px 'Rubik'; padding: 0 8px; border-radius: 12px; background: var(--ink); color: #fff; white-space: nowrap; z-index: 5; }

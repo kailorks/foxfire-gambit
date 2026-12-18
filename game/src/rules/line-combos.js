@@ -10,12 +10,16 @@ export const COMBOS = [
 
 export const COMBO_BY_ID = Object.fromEntries(COMBOS.map((combo) => [combo.id, combo]));
 
+// Two prize kites bend these: a wild one goes with every shape, a twin one with every number.
+const sameShape = (a, b) => a.shape === b.shape || a.wild || b.wild;
+const sameNumber = (a, b) => a.value === b.value || a.twin || b.twin;
+
 /** Every combo on a line of five slots (null where empty): [{ id, slots }]. */
 export function findCombos(line) {
   return [
     ...stretches(line, (a, b) => b.value > a.value, 3).map((slots) => ({ id: 'climb', slots })),
-    ...stretches(line, (a, b) => b.shape === a.shape, 2).map((slots) => ({ id: 'flock', slots })),
-    ...stretches(line, (a, b) => b.value === a.value, 2).map((slots) => ({ id: 'twins', slots })),
+    ...stretches(line, sameShape, 2).map((slots) => ({ id: 'flock', slots })),
+    ...stretches(line, sameNumber, 2).map((slots) => ({ id: 'twins', slots })),
   ];
 }
 

@@ -13,5 +13,5 @@ export function rivalPlate(duel, life = duel.foe.life) {
 export function yourPlate(duel, life = duel.you.life) {
   const { you, foe } = duel;
   const mood = life <= you.max * 0.3 ? 'sad' : life > foe.life ? 'glad' : 'calm';
-  return `<div class="who">${catPortrait(BUTTON, 84, mood)}<div><b>You</b><span>Button, rooftop cat</span></div></div>${lifeBar(life, you.max)}`;
+  return `<div class="who">${catPortrait(BUTTON, 84, mood)}<div><b>You</b><span>${you.prizes.length ? `${you.prizes.length} prize kite${you.prizes.length > 1 ? 's' : ''} won` : 'Button, rooftop cat'}</span></div></div>${lifeBar(life, you.max)}`;
 }

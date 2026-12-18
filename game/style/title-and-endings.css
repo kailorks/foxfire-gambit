@@ -5,7 +5,7 @@
 .title .tag { position: absolute; top: 168px; left: 50%; translate: -50%; font: 400 30px 'Caprasimo'; white-space: nowrap; background: var(--ink); color: #fff; padding: 4px 24px; border-radius: 24px; }
 .cat-left { position: absolute; left: 24px; bottom: 92px; } .cat-right { position: absolute; right: 24px; bottom: 92px; }
 .fan { position: absolute; left: 0; right: 0; top: 226px; display: flex; justify-content: center; gap: 6px; }
-.fan > div { rotate: calc((var(--i) - 1.5) * 6deg); translate: 0 calc((var(--i) - 1.5) * (var(--i) - 1.5) * 7px); }
+.fan > div { rotate: calc((var(--i) - 2) * 6deg); translate: 0 calc((var(--i) - 2) * (var(--i) - 2) * 7px); }
 .fan .card { width: 136px; height: 190px; zoom: 1.12; }
 .title .hook { position: absolute; left: 50%; top: 470px; translate: -50%; white-space: nowrap; text-align: center; font-size: 23px; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; padding: 7px 14px; }
 .title .hook b { color: var(--red); }
@@ -44,6 +44,16 @@
 .offers svg { flex: none; } .offers kbd { position: absolute; right: 6px; top: 6px; }
 .offers b { display: block; font: 400 24px/1.05 'Caprasimo'; color: var(--red); margin-bottom: 4px; }
 .offers span { font: 600 17px/1.18 'Rubik'; }
+.score.hidden { display: none; }
+.won { position: absolute; left: 270px; right: 270px; top: 212px; height: 300px; display: flex; gap: 26px; align-items: center; background: #3a1c5e; border: 5px solid #ffd02e; border-radius: 24px; padding: 0 24px 0 20px; box-shadow: 0 6px 0 rgba(35, 36, 63, .45); color: #fff; }
+.won-kite { rotate: -5deg; flex: none; filter: drop-shadow(0 0 22px #ffd34d); }
+.won-kite .card { zoom: 1.62; }
+.won-says small { display: block; font: 800 20px/1 'Rubik'; color: #ffe27a; letter-spacing: 1px; }
+.won-says > b { display: block; font: 400 50px/1.05 'Caprasimo'; white-space: nowrap; }
+.won-says > span { font: 700 23px/1.2 'Rubik'; }
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 10px; margin-top: 12px; }
+.figures div { background: #fff8e6; color: var(--ink); border-radius: 12px; text-align: center; font: 700 16px/1 'Rubik'; padding: 2px 4px 7px; width: 138px; }
+.figures b { display: block; font: 400 42px/46px 'Caprasimo'; color: var(--red); }
 .beaten { filter: saturate(.75); }
 .loss .lesson { position: absolute; left: 50%; translate: -50%; top: 530px; font-size: 22px; background: var(--ink); color: #fff; border-radius: 12px; padding: 7px 20px; white-space: nowrap; }
 .loss .lesson b { color: var(--gold); }
@@ -57,9 +67,10 @@ button.back { position: absolute; left: 50%; translate: -50%; bottom: 14px; tran
 .roofs kbd { position: absolute; left: 9px; top: 9px; }
 .roofs b { font: 400 25px/1.1 'Caprasimo'; } .roofs i { font: 700 16px 'Rubik'; color: #8f1510; } .roofs span { font: 500 17px/1.25 'Rubik'; }
 .roofs button:disabled { filter: grayscale(1) brightness(.75); }
-.album-row { position: relative; display: flex; gap: 8px; margin: 0 0 6px 30px; top: 92px; }
-.album-row .card { zoom: .81; }
-.album-shape { width: 128px; height: 154px; border-radius: 12px; border: 3px solid var(--ink); color: #fff; padding: 12px 10px; }
+.album-row { position: relative; display: flex; gap: 8px; margin: 0 0 5px 108px; top: 86px; }
+.album-row .card { zoom: .67; }
+.album-shape { width: 128px; height: 127px; border-radius: 12px; border: 3px solid var(--ink); color: #fff; padding: 12px 10px; }
+.album-shape.prizes { background: #5a1a6e; }
 .album-shape b { display: block; font: 400 25px 'Caprasimo'; } .album-shape span { font: 600 16px/1.2 'Rubik'; }
 .sheet { position: absolute; left: 150px; right: 150px; top: 36px; bottom: 76px; padding: 20px 40px; font-size: 20px; }
 .sheet h1 { position: static; -webkit-text-stroke: 0; font-size: 50px; }

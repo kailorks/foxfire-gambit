@@ -3,6 +3,7 @@
 import { startDuel } from './duel/the-duel-round-by-round.js';
 import { festivalDuel, newFestival, rememberRoof, roofsReached, takeTrinketAndRest, winRoof } from './festival/the-climb-over-eight-roofs.js';
 import { RIVAL_BY_ID, RIVALS } from './rivals/eight-rooftop-cats.js';
+import { PRIZES } from './kites/eight-prize-kites.js';
 import { hash } from './kites/seeded-shuffle.js';
 import { openDuelTable } from './screens/duel-table.js';
 import { openTitle } from './screens/title.js';
@@ -37,7 +38,7 @@ function festival(climb) {
       if (duel.over === 'foe') return showDefeat(over, { duel, result, roof: climb.roof + 1, choose: (what) => (what === 'again' ? festival(newFestival(newSeed())) : title()) });
       const offers = winRoof(climb, duel);
       rememberRoof(climb.roof + 1);
-      showVictory(over, { duel, result, offers, crowned: !offers.length, choose: (what) => {
+      showVictory(over, { duel, result, offers, prize: climb.prizes[0], crowned: !offers.length, choose: (what) => {
         if (what === 'back') return title();
         if (what === 'again') return festival(newFestival(newSeed()));
         takeTrinketAndRest(climb, what);
@@ -47,9 +48,12 @@ function festival(climb) {
   });
 }
 
+/** Outside the festival you fly with the prizes of the roofs below. */
+const prizesBefore = (rival) => PRIZES.slice(0, RIVALS.indexOf(rival)).map((prize) => prize.id).reverse();
+
 function single(rival, seed, heading, again) {
   openDuelTable(stage, {
-    duel: startDuel({ seed, rival }), heading,
+    duel: startDuel({ seed, rival, prizes: prizesBefore(rival) }), heading,
     onOver(duel, { over, result }) {
       const choose = (what) => (what === 'again' ? again() : title());
       if (duel.over === 'you') showVictory(over, { duel, result, choose });

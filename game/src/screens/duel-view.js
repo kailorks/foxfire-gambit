@@ -4,6 +4,7 @@ import { sortHand } from '../kites/thirty-six-named-kites.js';
 import { clash } from '../rules/clash-slot-by-slot.js';
 import { myWeighed, stringLeft, theirWeighed } from '../duel/the-duel-round-by-round.js';
 import { theirsAsSeen } from '../duel/a-friendly-hint.js';
+import { faceOff } from '../rules/when-prize-kites-meet.js';
 import { rooftopSky } from '../art/rooftop-sky.js';
 import { kiteCard } from '../ui/kite-card.js';
 import { handPlace, MY_Y, myPlace, theirPlace, THEIR_BASKET, YOUR_BASKET } from '../ui/table-places.js';
@@ -35,7 +36,7 @@ const LAYOUT = `
   <div class="cards" data-at="cards"></div><div class="ribbons" data-at="ribbons"></div><div class="verdicts" data-at="verdicts"></div><div class="aims" data-at="aims"></div><div class="fx" data-at="fx"></div><div class="over" data-at="over"></div>`;
 
 export function drawDuel(stage, duel, heading) {
-  stage.innerHTML = `<div class="screen table">${rooftopSky('day')}${LAYOUT}</div>`;
+  stage.innerHTML = `<div class="screen table">${rooftopSky(duel.rival.sky)}${LAYOUT}</div>`;
   const root = stage.firstElementChild, cards = new Map();
   const at = Object.fromEntries([...root.querySelectorAll('[data-at]')].map((el) => [el.dataset.at, el]));
   const inHand = () => sortHand(duel.you.hand.filter((kite) => !duel.mine.includes(kite)));
@@ -71,7 +72,7 @@ export function drawDuel(stage, duel, heading) {
 
   /** Redraws every number and label. */
   function refresh({ hinted = null, aiming = null, cursor = 0, busy = false, life = null } = {}) {
-    const mine = myWeighed(duel), seen = theirsAsSeen(duel), result = clash(mine, seen, duel.you.tricks, duel.foe.tricks);
+    const [mine, seen] = faceOff(myWeighed(duel), theirsAsSeen(duel)), result = clash(mine, seen, duel.you.tricks, duel.foe.tricks);
     const draw = (spot, html) => { at[spot].innerHTML = html; };
     draw('rival', rivalPlate(duel, life?.foe));
     draw('you', `${yourPlate(duel, life?.you)}<div class="spool">${spoolHtml(stringLeft(duel), duel.you.string, duel.you.carry)}</div><div class="trinkets">${trinketsHtml(duel.you.tricks)}</div>`);
@@ -86,10 +87,11 @@ export function drawDuel(stage, duel, heading) {
     draw('aims', aimHtml(duel, aiming) || badgesHtml(duel));
     draw('slots', slotsHtml({ mine, updraft: duel.updraft, tailwind: duel.tailwind, cursor }));
     draw('verdicts', verdictsHtml({ mine, seen, clash: result, clouded: duel.clouded }));
-    draw('ribbons', ribbonsHtml(theirWeighed(duel), { top: 160, step: -25, owner: 'theirs' }) + ribbonsHtml(mine, { top: MY_Y + 86, step: 26, owner: 'mine' }));
+    draw('ribbons', ribbonsHtml(theirWeighed(duel), { top: 183, step: -20, owner: 'theirs' }) + ribbonsHtml(mine, { top: MY_Y + 86, step: 26, owner: 'mine' }));
     draw('strings', stringsHtml(duel.mine, duel.theirs));
     markHand(hinted);
     for (const button of root.querySelectorAll('.buttons button')) button.disabled = busy;
+    root.querySelector('.buttons .fly').classList.toggle('ready', !busy && result.dealt >= duel.foe.life);
   }
 
   function markHand(hinted) {

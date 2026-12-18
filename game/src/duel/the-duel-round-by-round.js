@@ -3,17 +3,19 @@
 import { seededChance } from '../kites/seeded-shuffle.js';
 import { clash } from '../rules/clash-slot-by-slot.js';
 import { SLOTS, stringNeeded, weighLine } from '../rules/weigh-a-line.js';
+import { faceOff } from '../rules/when-prize-kites-meet.js';
+import { prizeOf } from '../kites/eight-prize-kites.js';
 import { sumFlag } from '../rules/trinket-flags.js';
 import { cloudSlots, rivalLine } from '../rivals/the-rival-ties-its-line.js';
 import { freshPaws } from '../paws/three-paws-once-a-duel.js';
-import { drawToFull, makeFlier, spendHand, windSpool } from './fliers-and-their-spools.js';
+import { drawHand, makeFlier, spendHand, windSpool } from './fliers-and-their-spools.js';
 
-export function startDuel({ seed, rival, life = 40, max = 40, trinkets = [] }) {
+export function startDuel({ seed, rival, life = 40, max = 40, trinkets = [], prizes = [] }) {
   const chance = seededChance(seed);
   const duel = {
     seed, chance, rival, round: 0, over: null, log: [], paws: freshPaws(), guard: -1,
-    you: makeFlier({ owner: 'you', name: 'You', life, max, tricks: trinkets, chance }),
-    foe: makeFlier({ owner: 'foe', name: rival.name, life: rival.life, tricks: rival.bends ?? [], extraString: rival.string, chance }),
+    you: makeFlier({ owner: 'you', name: 'You', life, max, tricks: trinkets, prizes, chance }),
+    foe: makeFlier({ owner: 'foe', name: rival.name, life: rival.life, tricks: rival.bends ?? [], prizes: [prizeOf(rival).id], extraString: rival.string, chance }),
     tally: { cuts: 0, dealt: 0, taken: 0, mended: 0, best: 0, sweeps: 0, combos: 0 },
   };
   openRound(duel, 0, 0);
@@ -26,7 +28,7 @@ function openRound(duel, yourLeft, theirLeft) {
   duel.round++;
   Object.assign(duel, { updraft: Math.floor(duel.chance() * SLOTS), mine: emptyLine(), tailwind: false, knot: -1, tugged: -1, past: [] });
   for (const [flier, left] of [[duel.you, yourLeft], [duel.foe, theirLeft]]) {
-    drawToFull(flier);
+    drawHand(flier, duel.round);
     windSpool(flier, left);
   }
   duel.theirs = rivalLine(duel.foe, duel.rival.temper, duel, duel.chance);
@@ -39,7 +41,7 @@ export const stringLeft = (duel) => duel.you.string - stringNeeded(duel.mine);
 
 /** Flies your line. Returns everything the table needs to play the clash out. */
 export function fly(duel) {
-  const mine = myWeighed(duel), theirs = theirWeighed(duel);
+  const [mine, theirs] = faceOff(myWeighed(duel), theirWeighed(duel));
   const result = { mine, theirs, ...clash(mine, theirs, duel.you.tricks, duel.foe.tricks), round: duel.round };
   result.left = [stringLeft(duel), duel.foe.string - theirs.cost];
   settle(duel, result);

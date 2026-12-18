@@ -5,10 +5,11 @@ import { openDuelTable } from '../screens/duel-table.js';
 import { showVictory } from '../screens/victory.js';
 import { showDefeat } from '../screens/defeat.js';
 import { fly, nextRound, startDuel } from '../duel/the-duel-round-by-round.js';
-import { bestLine, bestPlay } from '../duel/a-friendly-hint.js';
+import { bestLine } from '../duel/a-friendly-hint.js';
 import { RIVAL_BY_ID } from '../rivals/eight-rooftop-cats.js';
 import { offerTrinkets, TRINKET_BY_ID } from '../festival/twenty-four-trinkets.js';
 import { seededChance } from '../kites/seeded-shuffle.js';
+import { prizeOf } from '../kites/eight-prize-kites.js';
 import { pause } from '../fx/slide-and-snap.js';
 
 const trinkets = (...ids) => ids.map((id) => TRINKET_BY_ID[id]);
@@ -24,9 +25,9 @@ function playOn(duel, think, stop = () => false) {
 }
 
 export const SCENES = {
-  table: { rival: 'marmalade', seed: 435, life: 34, round: 3, tied: [0, 1, 2, 3], owned: ['step-ladder', 'spyglass', 'big-spool', 'prize-ribbon'] },
-  win: { rival: 'plume', seed: 36, life: 34, owned: ['step-ladder', 'spyglass'] },
-  loss: { rival: 'soot', seed: 18, life: 22, owned: [] },
+  table: { rival: 'marmalade', seed: 15790, life: 34, round: 3, tied: [4, 0, 1, 2, 3], owned: ['step-ladder', 'spyglass', 'big-spool', 'prize-ribbon'], prizes: ['whirligig', 'shears', 'shadow', 'double-act', 'swan', 'anchor', 'bun'] },
+  win: { rival: 'plume', seed: 29, life: 34, owned: ['step-ladder', 'spyglass'], prizes: ['shadow', 'anchor', 'shears', 'bun'] },
+  loss: { rival: 'soot', seed: 21, life: 14, owned: [], prizes: ['anchor', 'shears', 'bun'] },
 };
 
 export async function stagePhoto(stage, name) {
@@ -36,22 +37,18 @@ export async function stagePhoto(stage, name) {
   }
   const query = new URLSearchParams(location.search), scene = { ...SCENES[name] };
   if (query.has('seed')) scene.seed = Number(query.get('seed'));
-  const duel = startDuel({ seed: scene.seed, rival: RIVAL_BY_ID[scene.rival], life: scene.life, trinkets: trinkets(...scene.owned) });
+  const duel = startDuel({ seed: scene.seed, rival: RIVAL_BY_ID[scene.rival], life: scene.life, trinkets: trinkets(...scene.owned), prizes: scene.prizes });
   if (name === 'table') {
     playOn(duel, (d) => bestLine(d).line, (d) => d.round >= scene.round);
     const table = openDuelTable(stage, { duel, heading: 'Roof 8 of 8', quiet: true, onOver() {} });
     await table.ready;
-    const plan = bestPlay(duel);
+    const plan = bestLine(duel);
     for (const slot of scene.tied) { table.tie(plan.line[slot], slot); await pause(350); }
-    table.aim(plan.paw.id);
-    await pause(200);
-    table.pawAt(plan.paw.slot);
-    table.hint();
     return pause(950);
   }
   const result = playOn(duel, (d) => bestLine(d).line);
   const table = openDuelTable(stage, { duel, heading: '', onOver() {} });
-  if (name === 'win') showVictory(table.at.over, { duel, result, offers: offerTrinkets(scene.owned, seededChance(12)), choose() {} });
+  if (name === 'win') showVictory(table.at.over, { duel, result, prize: prizeOf(duel.rival).id, offers: offerTrinkets(scene.owned, seededChance(12)), choose() {} });
   else showDefeat(table.at.over, { duel, result, roof: 4, choose() {} });
   return pause(900);
 }

@@ -1,5 +1,7 @@
 // The duel table: every move you can make (tie, take back, use a paw, undo, ask for a hint, let fly) with
 // what it looks and sounds like. duel-view.js draws; duel-input.js listens.
+import { PRIZE_BY_ID } from '../kites/eight-prize-kites.js';
+import { kiteName } from '../kites/thirty-six-named-kites.js';
 import { COMBO_BY_ID } from '../rules/line-combos.js';
 import { fly, nextRound, theirWeighed } from '../duel/the-duel-round-by-round.js';
 import { tieKite, untieSlot } from '../duel/tie-and-untie-kites.js';
@@ -49,6 +51,10 @@ export function openDuelTable(stage, { duel, heading, onOver, quiet = false }) {
     settle();
     setTimeout(() => snap(elementOf(kite)), 260);
     const combo = done.fresh.at(-1);
+    if (kite.prize) {
+      sound.combo(3);
+      return cheer({ text: kite.shout, sub: prizeWords(kite, duel.clouded.includes(slot) ? null : duel.theirs[slot]) });
+    }
     if (!combo) return;
     const { name, lift } = COMBO_BY_ID[combo.id], n = combo.slots.length;
     sound.combo(n);
@@ -131,6 +137,13 @@ export function openDuelTable(stage, { duel, heading, onOver, quiet = false }) {
   refresh();
   const ready = pause(took).then(() => { busy = false; refresh(); });
   return { at, tie, aim, pawAt, hint, ready };
+}
+
+/** The words under a prize kite's shout, naming the kite it answers when it acts on one. */
+function prizeWords(kite, faced) {
+  if (faced && kite.shadow) return `pulls 1 harder than ${kiteName(faced)}`;
+  if (faced && kite.snip) return `${kiteName(faced)} loses its combos`;
+  return PRIZE_BY_ID[kite.prize].text;
 }
 
 /** The words under a paw's shout: what it broke or gained. */

@@ -16,10 +16,13 @@ export function clashSlot(yours, theirs, yourTricks = [], theirTricks = []) {
   const top = youWin ? yours : theirs, under = youWin ? theirs : yours;
   const topTricks = youWin ? yourTricks : theirTricks, underTricks = youWin ? theirTricks : yourTricks;
   const gap = Math.abs(a - b);
-  let damage = gap + sumFlag(topTricks, 'cutBonus') - sumFlag(underTricks, 'patch'), mend = 0;
+  let damage = gap + sumFlag(topTricks, 'cutBonus'), mend = 0;
   if (top.kite.shape === 'razor') damage += 2 + sumFlag(topTricks, 'razorBonus');
-  if (top.kite.shape === 'swallow') mend = 2 + sumFlag(topTricks, 'mendBonus');
+  if (top.kite.double) damage *= 2;
+  damage -= sumFlag(underTricks, 'patch');
+  if (top.kite.shape === 'swallow') mend = 2 + sumFlag(topTricks, 'mendBonus') + (top.kite.mendBonus ?? 0);
   if (under?.kite.shape === 'box') damage -= 3 + sumFlag(underTricks, 'braceBonus');
+  if (under?.kite.hold) damage = 0;
   return { winner: youWin ? 'you' : 'foe', gap, damage: Math.max(0, damage), mend };
 }
 

@@ -45,7 +45,7 @@ export function listenToTable({ root, at, elementOf }, duel, moves) {
     if (!root.isConnected) return document.removeEventListener('keydown', onKey);
     if (at.over.childElementCount || ev.ctrlKey || ev.metaKey || ev.repeat) return;
     const key = ev.key.toLowerCase(), slot = key.length === 1 ? 'qwert'.indexOf(key) : -1, paw = PAWS.find((p) => p.key === key);
-    if (key >= '1' && key <= '8') moves.tieNth(Number(key) - 1);
+    if (key >= '1' && key <= '9') moves.tieNth(Number(key) - 1);
     else if (slot >= 0) moves.pickSlot(slot);
     else if (paw) moves.aim(paw.id);
     else if (key === 'escape') moves.aim(null);

@@ -1,8 +1,9 @@
-// One card: its number large in the corner over its shape, its picture, its name, and its gift on a
-// ribbon in the shape's colour. The reel in the other corner is its cost in string. On the back, a cat.
+// One card: its number large in the corner over its shape, its kite in a painted sky, its name, and its
+// gift on a ribbon in the shape's colour. A prize kite wears a gold frame. The reel in the other corner is its cost in string. On the back, a cat.
 import { SHAPE_BY_ID } from '../kites/four-shapes-of-kite.js';
 import { kiteName } from '../kites/thirty-six-named-kites.js';
 import { kitePicture, shapeMark } from '../art/kite-pictures.js';
+import { cardScene } from '../art/card-scenes.js';
 
 const BACK = `<svg viewBox="0 0 100 140" preserveAspectRatio="none"><rect x="6" y="6" width="88" height="128" rx="7" fill="none" stroke="#ffe3a8" stroke-width="3"/>
   <g fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="3"><path d="M10 30Q30 18 50 30T90 30M10 52Q30 40 50 52T90 52M10 96Q30 84 50 96T90 96M10 118Q30 106 50 118T90 118"/></g>
@@ -12,9 +13,10 @@ const REEL = '<svg width="17" height="17" viewBox="0 0 20 20"><path d="M3 2H17V6
 
 export function faceHtml(kite) {
   const s = SHAPE_BY_ID[kite.shape];
-  return `<div class="side face" style="--c:${s.colour};--deep:${s.deep};--pale:${s.pale}">
-    <div class="num"><b>${kite.value}</b>${shapeMark(kite.shape, 24)}</div><div class="reel">${REEL}${kite.value}</div>
-    <div class="pic">${kitePicture(kite, 84)}</div><div class="kname">${kiteName(kite)}</div><div class="gift">${s.gift}</div></div>`;
+  return `<div class="side face ${kite.prize ? 'prize' : ''}" style="--c:${s.colour};--deep:${s.deep};--pale:${s.pale}">
+    ${cardScene(kite.prize ? 'prize' : kite.shape, kite.value, s.colour, kitePicture(kite, kite.prize ? 84 : 82))}
+    <div class="num"><b>${kite.value}</b>${shapeMark(kite.shape, 26)}</div><div class="reel">${REEL}${kite.value}</div>
+    <div class="kname">${kiteName(kite)}</div><div class="gift">${kite.gift ?? s.gift}</div></div>`;
 }
 
 export function kiteCard(kite) {

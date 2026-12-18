@@ -1,6 +1,7 @@
 // Draws all thirty-six kites in SVG: the shape gives the outline and spars, and the number gives the
 // pattern on the cloth, from plain paper at 1 to a crowned cat's face at 9.
 import { SHAPE_BY_ID } from '../kites/four-shapes-of-kite.js';
+import { PRIZE_PICTURES } from './prizes/eight-prize-pictures.js';
 
 const CELL = (c) => `<path d="M14 36H86V64H14Z" fill="${c.deep}" opacity=".38"/>`;
 
@@ -18,7 +19,8 @@ const CLOTH = {
 
 let serial = 0;
 
-export function kitePicture({ shape, value }, size = 80) {
+export function kitePicture({ shape, value, prize }, size = 80) {
+  if (prize) return `<svg class="kite" width="${size}" height="${size}" viewBox="-6 -6 112 112">${PRIZE_PICTURES[prize]}</svg>`;
   const c = SHAPE_BY_ID[shape], id = `cloth${serial++}`;
   return `<svg class="kite" width="${size}" height="${size}" viewBox="-4 -4 108 108"><clipPath id="${id}"><path d="${c.outline}"/></clipPath>
     <path d="${c.outline}" fill="${c.colour}"/><g clip-path="url(#${id})">${shape === 'box' ? CELL(c) : ''}${CLOTH[value](c)}${value < 7 ? `<path d="${c.spars}" fill="none" stroke="${c.deep}" stroke-width="2.5" opacity=".55"/>` : ''}<path d="M50 -5L110 -5V110H50Z" fill="#000" opacity=".1"/></g>

@@ -8,7 +8,7 @@ export const LINE_SCALE = 0.81;
 export const HAND_Y = 704;
 
 export function handPlace(i, n, lifted) {
-  const off = i - (n - 1) / 2, gap = Math.min(118, 720 / Math.max(1, n));
+  const off = i - (n - 1) / 2, gap = Math.min(118, 688 / Math.max(1, n));
   return { x: 630 + off * gap, y: HAND_Y + off * off * 2.4 - (lifted ? 34 : 0), turn: off * 2.4, scale: 1, z: 60 + i };
 }
 

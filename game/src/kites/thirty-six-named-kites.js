@@ -3,7 +3,7 @@
 import { SHAPE_BY_ID, SHAPES } from './four-shapes-of-kite.js';
 
 export function kiteName(card) {
-  return SHAPE_BY_ID[card.shape].kites[card.value - 1];
+  return card.name ?? SHAPE_BY_ID[card.shape].kites[card.value - 1];
 }
 
 export function buildDeck(owner) {

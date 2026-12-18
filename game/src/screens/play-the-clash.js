@@ -6,6 +6,7 @@ import { cutLoose, lunge, slash } from '../fx/cut-a-kite-loose.js';
 import { throwNumber } from '../fx/flying-damage.js';
 import { shout } from '../fx/burst-banner.js';
 import { confetti } from '../fx/paper-confetti.js';
+import { cutsTwice, prizeMoment } from '../fx/prize-flare.js';
 import { pause } from '../fx/slide-and-snap.js';
 import { sound } from '../audio/rooftop-sounds.js';
 
@@ -25,10 +26,12 @@ export async function playClash({ at, duel, result, elementOf, showLife }) {
       continue;
     }
     const won = slot.winner === 'you', [top, under] = won ? [mine, theirs] : [theirs, mine];
+    if (top.kite.prize) await prizeMoment(at.fx, top.kite, SLOT_X[i], elementOf(top.kite));
     lunge(elementOf(top.kite), won);
     await pause(150);
     slash(at.fx, SLOT_X[i], won ? 130 : 382);
     if (under) cutLoose(elementOf(under.kite), at.cards);
+    if (top.kite.double) cutsTwice(at.fx, SLOT_X[i], won ? 130 : 382);
     if (won) sound.cut(cuts++);
     else sound.hurt();
     const hit = won ? 'foe' : 'you';

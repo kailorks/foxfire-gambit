@@ -4,6 +4,7 @@
 import { PAWS, canUse } from '../paws/three-paws-once-a-duel.js';
 import { clash } from '../rules/clash-slot-by-slot.js';
 import { eachLine } from '../rules/every-line-a-hand-can-fly.js';
+import { faceOff } from '../rules/when-prize-kites-meet.js';
 import { stringNeeded } from '../rules/weigh-a-line.js';
 import { myWeighed, theirWeighed } from './the-duel-round-by-round.js';
 
@@ -18,8 +19,8 @@ export function bestLine(duel) {
   const theirs = theirsAsSeen(duel), { you, foe } = duel;
   let best = null, bestScore = -Infinity;
   eachLine(you.hand, you.string, (line) => {
-    const mine = myWeighed(duel, line);
-    const r = clash(mine, theirs, you.tricks, foe.tricks);
+    const [mine, facing] = faceOff(myWeighed(duel, line), theirs);
+    const r = clash(mine, facing, you.tricks, foe.tricks);
     const wins = r.dealt >= foe.life;
     const score = r.dealt + (wins ? 100 : 0) - r.taken * 1.05 - (!wins && r.taken >= you.life ? 80 : 0)
       + Math.min(r.youMend, you.max - you.life + r.taken) * 0.9 - r.foeMend * 0.6 + Math.min(you.string - stringNeeded(line), you.carry) * 0.25;
