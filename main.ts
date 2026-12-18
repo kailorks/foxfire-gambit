@@ -1,4 +1,4 @@
-// Hands Foxfire Gambit in: copies the static game and its screenshots to the output folder and lets
+// Hands Cut Loose in: copies the static game and its screenshots to the output folder and lets
 // the kit's own library (vendor/makefun-game.ts, unchanged) write dossier.json from them.
 // Node 22, standard library only, no network.   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 import { cpSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
@@ -25,7 +25,7 @@ for (const folder of ['game', 'screenshots']) {
 
 try {
   writeFileSync(join(output, 'dossier.json'), buildDossier(output, caps));
-  console.log('Foxfire Gambit handed in with', readdirSync(join(output, 'screenshots')).join(', '));
+  console.log('Cut Loose handed in with', readdirSync(join(output, 'screenshots')).join(', '));
 } catch (refusal) {
   if (!(refusal instanceof DossierError)) throw refusal;
   console.error('No dossier written:', refusal.message);

@@ -1,95 +1,83 @@
-// Foxfire Gambit starts here: scales the 1280 x 800 stage to the window and moves between the
-// screens (title, road, quick duel, daily duel, rules). A ?shot= address stages a screenshot scene.
-import { RIVALS } from './rivals/eight-rivals-of-the-night-market.js';
-import { startDuel } from './duel/a-round-opens-with-bleeding-and-an-omen.js';
-import { hashText, todaySeed } from './cards/seeded-random-so-every-deal-replays.js';
-import { afterDuel, duelOnTheRoad, newRoad, takeCharmAndRest } from './road/the-road-of-eight-duels.js';
-import { bestReach, noteReach } from './road/remember-the-best-reach.js';
-import { mountTitle } from './screens/the-title-screen.js';
-import { mountDuelTable } from './screens/the-duel-table.js';
-import { mountRivalBoard } from './screens/pick-a-rival-for-a-quick-duel.js';
-import { mountRules } from './screens/how-to-play-in-five-lines.js';
-import { showVictory } from './screens/victory-lanterns-and-a-charm-to-choose.js';
-import { showDefeat } from './screens/defeat-your-lantern-goes-out.js';
-import { toggleMute } from './audio/card-sounds-made-on-the-fly.js';
-import { stageScene } from './shots/stage-each-screenshot-scene.js';
+// Cut Loose starts here: fits the 1280 x 800 stage to the window and moves between the title, the
+// Wind Festival, Quick Flight, the Daily Wind, the album and the rules.
+import { startDuel } from './duel/the-duel-round-by-round.js';
+import { festivalDuel, newFestival, rememberRoof, roofsReached, takeTrinketAndRest, winRoof } from './festival/the-climb-over-eight-roofs.js';
+import { RIVAL_BY_ID, RIVALS } from './rivals/eight-rooftop-cats.js';
+import { hash } from './kites/seeded-shuffle.js';
+import { openDuelTable } from './screens/duel-table.js';
+import { openTitle } from './screens/title.js';
+import { showVictory } from './screens/victory.js';
+import { showDefeat } from './screens/defeat.js';
+import { openRivals } from './screens/choose-a-rival.js';
+import { openAlbum } from './screens/kite-album.js';
+import { openRules } from './screens/how-to-fly.js';
+import { toggleSound } from './audio/rooftop-sounds.js';
+import { stagePhoto } from './shots/stage-a-photo.js';
 
 const stage = document.getElementById('stage');
 
-function fit() {
-  const s = Math.min(window.innerWidth / 1280, window.innerHeight / 800);
-  stage.style.transform = `translate(-50%, -50%) scale(${s})`;
-}
-window.addEventListener('resize', fit);
-fit();
-
-function clear() {
-  stage.innerHTML = '';
+function fitStage() {
+  stage.style.transform = `translate(-50%, -50%) scale(${Math.min(innerWidth / 1280, innerHeight / 800)})`;
 }
 
-export function goTitle() {
-  clear();
-  mountTitle(stage, {
-    best: bestReach(),
-    onPick: (what) => ({ road: () => playRoad(newRoad()), quick: goBoard, daily: playDaily, rules: goRules })[what](),
+const newSeed = () => Math.floor(Math.random() * 1e9);
+
+function title() {
+  openTitle(stage, {
+    reached: roofsReached(),
+    choose: (what) => ({ festival: () => festival(newFestival(newSeed())), quick, daily, album: () => openAlbum(stage, { choose: title }), rules: () => openRules(stage, { choose: title }) })[what](),
   });
 }
 
-function goRules() {
-  clear();
-  mountRules(stage, { onBack: goTitle });
-}
-
-function goBoard() {
-  clear();
-  mountRivalBoard(stage, { reached: bestReach() + 1, onBack: goTitle, onPick: (i) => playSingle(RIVALS[i], Date.now() % 1e9, `Quick duel \u00b7 ${RIVALS[i].name}`) });
-}
-
-function playDaily() {
-  const seed = todaySeed();
-  const rival = RIVALS[2 + (hashText(seed) % 6)];
-  playSingle(rival, seed, `Daily duel \u00b7 ${seed.slice(6)}`);
-}
-
-function playSingle(rival, seed, heading) {
-  clear();
-  mountDuelTable(stage, {
-    duel: startDuel({ seed, rival }),
-    heading,
-    onEnd: (duel, { overlay }) => {
-      if (duel.over.winner === 'you') showVictory(overlay, { duel, onTitle: goTitle });
-      else showDefeat(overlay, { duel, onRetry: () => playSingle(rival, seed, heading), onTitle: goTitle });
+function festival(climb) {
+  openDuelTable(stage, {
+    duel: festivalDuel(climb),
+    heading: `Roof ${climb.roof + 1} of 8`,
+    onOver(duel, { over, result }) {
+      if (duel.over === 'foe') return showDefeat(over, { duel, result, roof: climb.roof + 1, choose: (what) => (what === 'again' ? festival(newFestival(newSeed())) : title()) });
+      const offers = winRoof(climb, duel);
+      rememberRoof(climb.roof + 1);
+      showVictory(over, { duel, offers, crowned: !offers.length, choose: (what) => {
+        if (what === 'back') return title();
+        if (what === 'again') return festival(newFestival(newSeed()));
+        takeTrinketAndRest(climb, what);
+        festival(climb);
+      } });
     },
   });
 }
 
-function playRoad(road) {
-  clear();
-  mountDuelTable(stage, {
-    duel: duelOnTheRoad(road),
-    heading: `The Road \u00b7 Duel ${road.step + 1} of 8`,
-    onEnd: (duel, { overlay }) => {
-      const offers = afterDuel(road, duel);
-      noteReach(road.step + (road.lost ? 1 : 0));
-      if (road.lost) return showDefeat(overlay, { duel, reach: road.step + 1, onRetry: () => playRoad(newRoad()), onTitle: goTitle });
-      showVictory(overlay, {
-        duel, offers, roadDone: road.done, step: road.step,
-        onChoose: (id) => { takeCharmAndRest(road, id); playRoad(road); },
-        onTitle: goTitle,
-      });
+function single(rival, seed, heading, again) {
+  openDuelTable(stage, {
+    duel: startDuel({ seed, rival }), heading,
+    onOver(duel, { over, result }) {
+      const choose = (what) => (what === 'again' ? again() : title());
+      if (duel.over === 'you') showVictory(over, { duel, choose });
+      else showDefeat(over, { duel, result, choose });
     },
   });
 }
 
-document.addEventListener('keydown', (ev) => {
-  if (ev.key.toLowerCase() === 'm') toggleMute();
-  const overlay = stage.querySelector('.overlay');
-  if (overlay?.childElementCount && overlay.onkey) overlay.onkey(ev.key);
-});
+function quick() {
+  openRivals(stage, { reached: roofsReached(), choose: (id) => {
+    if (id === 'back') return title();
+    const fly = () => single(RIVAL_BY_ID[id], newSeed(), 'Quick Flight', fly);
+    fly();
+  } });
+}
 
-const shot = new URLSearchParams(location.search).get('shot');
-if (shot) stageScene(stage, shot, { mountDuelTable, mountTitle, showVictory, showDefeat }).then(() => { document.body.dataset.ready = 'yes'; });
+function daily() {
+  const day = new Date().toISOString().slice(0, 10);
+  single(RIVALS[hash(day) % RIVALS.length], day, 'Daily Wind', daily);
+}
+
+addEventListener('resize', fitStage);
+fitStage();
+document.addEventListener('keydown', (ev) => { if (ev.key.toLowerCase() === 'm') toggleSound(); });
+
+const photo = new URLSearchParams(location.search).get('photo');
+if (photo) stagePhoto(stage, photo).then(() => { document.body.dataset.ready = 'yes'; });
 else {
-  goTitle();
+  title();
   document.body.dataset.ready = 'yes';
 }

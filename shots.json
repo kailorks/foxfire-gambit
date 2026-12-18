@@ -1,6 +1,6 @@
 [
-  { "name": "1-snuff-the-herons-omen.jpg", "query": "?shot=cover" },
-  { "name": "2-title-foxfire-gambit.jpg", "query": "?shot=title" },
-  { "name": "3-victory-pick-a-charm.jpg", "query": "?shot=win" },
-  { "name": "4-defeat-lantern-out.jpg", "query": "?shot=lose" }
+  { "name": "1-climb-or-fall-on-the-palace-dome.jpg", "query": "?photo=table" },
+  { "name": "2-title-cut-loose.jpg", "query": "?photo=title" },
+  { "name": "3-victory-pick-a-trinket.jpg", "query": "?photo=win" },
+  { "name": "4-defeat-in-the-rain.jpg", "query": "?photo=loss" }
 ]

@@ -1,4 +1,4 @@
-// Serves game/ to play Foxfire Gambit on this computer: node serve.ts [port], then open the address.
+// Serves game/ to play Cut Loose on this computer: node serve.ts [port], then open the address.
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
@@ -17,4 +17,4 @@ createServer((req, res) => {
   }
   res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
   createReadStream(file).pipe(res);
-}).listen(port, () => console.log(`Foxfire Gambit: http://localhost:${port}`));
+}).listen(port, () => console.log(`Cut Loose: http://localhost:${port}`));

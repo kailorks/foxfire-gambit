@@ -1,0 +1,66 @@
+/* The title, the win, the loss, and the plain screens (rivals, album, rules). */
+.title h1, .end h1 { position: absolute; left: 0; right: 0; text-align: center; font-size: 148px; line-height: .9; color: var(--red); -webkit-text-stroke: 18px #fff; paint-order: stroke fill; filter: drop-shadow(0 7px 0 var(--ink)); }
+.title h1 { top: 30px; }
+.title-string { position: absolute; inset: 0; width: 100%; height: 100%; }
+.title .tag { position: absolute; top: 168px; left: 50%; translate: -50%; font: 400 30px 'Caprasimo'; white-space: nowrap; background: var(--ink); color: #fff; padding: 4px 24px; border-radius: 24px; }
+.cat-left { position: absolute; left: 24px; bottom: 92px; } .cat-right { position: absolute; right: 24px; bottom: 92px; }
+.fan { position: absolute; left: 0; right: 0; top: 226px; display: flex; justify-content: center; gap: 6px; }
+.fan > div { rotate: calc((var(--i) - 1.5) * 6deg); translate: 0 calc((var(--i) - 1.5) * (var(--i) - 1.5) * 7px); }
+.fan .card { width: 136px; height: 190px; zoom: 1.12; }
+.title .hook { position: absolute; left: 50%; top: 470px; translate: -50%; white-space: nowrap; text-align: center; font-size: 22px; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; padding: 7px 14px; }
+.title .hook b { color: var(--red); }
+.title nav { position: absolute; left: 300px; right: 300px; top: 526px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.title nav .fly { grid-column: span 4; }
+.title nav button { padding: 8px 4px; }
+.title nav button:not(.fly) { font-size: 17px; }
+.title .rivals { position: absolute; left: 290px; right: 290px; bottom: 44px; display: flex; justify-content: space-between; }
+.title .rivals div { width: 84px; text-align: center; font: 700 15px/1 'Rubik'; color: #fff; }
+.title .rivals div:not(.met) { filter: brightness(.55) saturate(.5); }
+.title .rivals span { display: block; margin-top: 2px; text-shadow: 0 2px 0 #5c140c; }
+.title .counts { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 400 25px 'Caprasimo'; color: #ffe27a; text-shadow: 0 2px 0 #5c140c; }
+
+.end h1 { top: 18px; font-size: 158px; }
+.end.win h1 { color: #ffd02e; -webkit-text-stroke-color: #a3221a; }
+.end.loss h1 { color: #ff5a48; -webkit-text-stroke-color: #fff; }
+.end .sub { position: absolute; left: 0; right: 0; top: 166px; text-align: center; font: 400 38px 'Caprasimo'; color: #fff; -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; }
+.end .score { position: absolute; left: 50%; top: 228px; translate: -50%; display: flex; gap: 26px; align-items: center; background: var(--paper); border: 4px solid var(--ink); border-radius: 18px; padding: 4px 34px 8px; font: 800 18px/1 'Rubik'; text-align: center; box-shadow: 0 5px 0 rgba(35, 36, 63, .45); }
+.end .score b { display: block; font: 400 88px/1 'Caprasimo'; color: var(--good); min-width: 110px; }
+.end .score i { font: 400 30px 'Caprasimo'; }
+.win .score div:last-child b, .loss .score div:first-child b { color: var(--red); }
+.end .facts { position: absolute; left: 0; right: 0; top: 362px; display: flex; justify-content: center; gap: 12px; }
+.facts span { background: var(--ink); color: #fff; border-radius: 12px; padding: 4px 14px; font-size: 18px; }
+.facts b { font: 400 28px 'Caprasimo'; color: var(--gold); }
+.end h2 { position: absolute; left: 0; right: 0; top: 424px; text-align: center; font-size: 30px; color: #7a1d12; }
+.offers { position: absolute; left: 280px; right: 280px; top: 468px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.offers button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; position: relative; background: #fff; border-width: 4px; height: 196px; z-index: 3; }
+.offers kbd { position: absolute; left: 8px; top: 8px; }
+.offers b { font: 400 27px/1.05 'Caprasimo'; color: var(--red); }
+.offers span { font: 600 18px/1.2 'Rubik'; }
+.adrift { position: absolute; filter: drop-shadow(0 6px 4px rgba(80, 20, 0, .3)); }
+.beaten { filter: saturate(.75); }
+.loss .boast { position: absolute; left: 0; right: 0; top: 408px; text-align: center; font: 400 28px 'Caprasimo'; color: #fff; text-shadow: 0 3px 0 var(--ink); }
+.loss .facts { top: 462px; }
+.loss .lesson { position: absolute; left: 50%; translate: -50%; top: 522px; font-size: 21px; background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; padding: 6px 18px; white-space: nowrap; }
+.loss .lesson b { color: var(--red); }
+.end nav { position: absolute; left: 0; right: 0; top: 590px; display: flex; gap: 14px; justify-content: center; }
+.torn { position: absolute; left: 150px; top: 190px; }
+.torn.one { clip-path: polygon(0 0, 100% 0, 100% 30%, 0 62%); rotate: -14deg; }
+.torn.two { clip-path: polygon(0 62%, 100% 30%, 100% 100%, 0 100%); translate: 34px 46px; rotate: 22deg; }
+
+.plain h1 { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-size: 60px; color: var(--red); -webkit-text-stroke: 10px #fff; paint-order: stroke fill; }
+.back { }
+button.back { position: absolute; left: 50%; translate: -50%; bottom: 14px; transform: none; background: var(--paper); border: 3px solid var(--ink); }
+.roofs { position: absolute; left: 60px; right: 60px; top: 100px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.roofs button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 300px; padding: 12px 10px; }
+.roofs kbd { position: absolute; left: 9px; top: 9px; }
+.roofs b { font: 400 25px/1.1 'Caprasimo'; } .roofs i { font: 700 16px 'Rubik'; color: #8f1510; } .roofs span { font: 500 17px/1.25 'Rubik'; }
+.roofs button:disabled { filter: grayscale(1) brightness(.75); }
+.album-row { position: relative; display: flex; gap: 8px; margin: 0 0 6px 30px; top: 92px; }
+.album-row .card { zoom: .81; }
+.album-shape { width: 128px; height: 154px; border-radius: 12px; border: 3px solid var(--ink); color: #fff; padding: 12px 10px; }
+.album-shape b { display: block; font: 400 25px 'Caprasimo'; } .album-shape span { font: 600 16px/1.2 'Rubik'; }
+.sheet { position: absolute; left: 150px; right: 150px; top: 36px; bottom: 76px; padding: 20px 40px; font-size: 20px; }
+.sheet h1 { position: static; -webkit-text-stroke: 0; font-size: 50px; }
+.sheet ol { margin: 6px 0 12px; padding-left: 26px; } .sheet li { margin-bottom: 8px; }
+.sheet .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; } .sheet h3 { font-size: 26px; margin-bottom: 4px; } .sheet .two p { margin: 5px 0; } .sheet .mark { vertical-align: middle; }
+.sheet .keys { margin-top: 14px; border-top: 3px dashed #d9cfb2; padding-top: 12px; font-size: 18px; }
